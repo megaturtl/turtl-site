@@ -73,6 +73,14 @@ Add `inputs.turtl-site.nixosModules.default` to the host's module list and confi
 This serves the site with Nginx. Configure listeners and TLS on
 `services.nginx.virtualHosts."turtl.cc"` and manage DNS and firewall rules on the host.
 
+HTML, CSS, and JavaScript use `Cache-Control: no-cache`: browsers can store them
+but must revalidate before reuse. Unchanged files can return `304 Not Modified`.
+Other responses use this policy too, except JPG/JPEG, PNG, GIF, SVG, ICO, and WOFF2
+files, which retain year-long immutable caching.
+
+Previously cached year-long responses are not invalidated by this change;
+returning visitors may need a hard refresh after deployment.
+
 ## Adding New Pages
 
 Create new `.njk` or `.md` files in the `src/pages` directory. They will automatically use the base layout if you include the front matter:

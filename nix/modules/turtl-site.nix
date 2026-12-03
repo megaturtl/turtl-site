@@ -34,10 +34,11 @@ in
           index index.html;
           gzip on;
           gzip_types text/plain text/css text/javascript application/javascript image/svg+xml;
+          add_header Cache-Control "no-cache";
         '';
         locations = {
           "/".tryFiles = "$uri $uri/ $uri.html =404";
-          "~* \\.(html|css|js|jpg|jpeg|png|gif|svg|ico|woff2)$".extraConfig = ''
+          "~* \\.(jpg|jpeg|png|gif|svg|ico|woff2)$".extraConfig = ''
             expires 1y;
             add_header Cache-Control "public, immutable";
           '';
