@@ -140,7 +140,7 @@
             artist.textContent = mainArtist;
             artist.hidden = !mainArtist;
             separator.hidden = !mainArtist;
-            track.textContent = hasTrack ? data.title : 'nothing right now';
+            track.textContent = hasTrack ? data.title : '';
             trackTooltip.firstElementChild.textContent = hasTrack ? [artists.join(', '), data.title, data.album].filter(Boolean).join(' - ') : '';
             trackTooltip.hidden = !hasTrack;
             cover.alt = data.album ? `Cover of ${data.album}` : 'Track artwork';
